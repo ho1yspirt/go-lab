@@ -3,6 +3,10 @@
 
 package main
 
+import (
+	"math"
+)
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Amir"
@@ -16,8 +20,15 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	if n <= 16 {
+		return 4
+	}
+
+	c := int(math.Ceil(math.Sqrt(float64(n))))
+	if c < 4 {
+		return 4
+	}
+	return c
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
