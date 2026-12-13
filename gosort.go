@@ -44,7 +44,7 @@ func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
 	start := 0
 
-	for i := 0; i < k; i++ {
+	for i := range k {
 		size := base
 		if i < rem {
 			size++
