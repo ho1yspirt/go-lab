@@ -6,7 +6,10 @@
 package main
 
 import (
+	"fmt"
 	"math"
+	"strconv"
+	"strings"
 	"sync"
 )
 
@@ -157,6 +160,22 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	lines := strings.Split(text, "\n")
+	nums := make([]int, 0, len(lines))
+
+	for i, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" {
+			continue
+		}
+
+		// Asked AI (Gemini) what function exactly would be better to use from `strconv`,
+		// provided this "https://pkg.go.dev/strconv#Atoi" that is shortcut of "https://pkg.go.dev/strconv#ParseInt"
+		val, err := strconv.Atoi(trimmed)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q: %w", i+1, trimmed, err)
+		}
+		nums = append(nums, val)
+	}
+	return nums, nil
 }
