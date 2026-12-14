@@ -1,6 +1,6 @@
 // Amir Asakeev 251ADC002
 // Resources used: Go documentation for language features using and LSP quick fixes from VSCode IDE,
-// Google Gemini Hydragen (Medium) antigravity cli (no web URL uppload or share feature, just pasted responses directly into commentss)
+// Google Gemini Hydrogen (Medium) antigravity cli (no web URL upload or share feature, just pasted responses directly into comments)
 // sync official documentation https://pkg.go.dev/sync#WaitGroup
 
 package main
@@ -31,9 +31,6 @@ func ChunkCount(n int) int {
 	}
 
 	c := int(math.Ceil(math.Sqrt(float64(n))))
-	if c < 4 {
-		return 4
-	}
 	return c
 }
 
@@ -179,3 +176,5 @@ func ParseNumbers(text string) ([]int, error) {
 	}
 	return nums, nil
 }
+
+// Asked AI (Gemini) Antigravity CLI to check and test code against tests
