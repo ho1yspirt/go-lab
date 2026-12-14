@@ -1,5 +1,6 @@
 // Amir Asakeev 251ADC002
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Resources used: Go documentation for language features using and LSP quick fixes from VSCode IDE,
+// Google Gemini Hydragen (Medium) antigravity cli (no web URL uppload or share feature, just pasted responses directly into commentss)
 
 package main
 
@@ -81,8 +82,37 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	chunksLength := len(chunks)
+	if chunksLength == 0 {
+		return []int{}
+	}
+	if chunksLength == 1 {
+		result := make([]int, len(chunks[0]))
+		copy(result, chunks[0])
+		return result
+	}
+
+	current := make([][]int, chunksLength)
+	copy(current, chunks)
+
+	// AI (Gemini): prompt "why not use currentLength = len(current) and refer to it and just use len(current) directly"
+	// AI (Gemini): response "No desynchronization: the length is always derived from the current state (the "source of truth").
+	// No performance overhead: in Go, `len(slice)` operates in O(1) time—it simply reads values ​​from the slice header, rather than iterating over the elements."
+	// Personally didn't knew that deep difference of cost.
+	for len(current) > 1 {
+		next := make([][]int, 0, (len(current)+1)/2)
+
+		for i := 0; i < len(current); i += 2 {
+			if i+1 < len(current) {
+				next = append(next, MergeTwo(current[i], current[i+1]))
+			} else {
+				next = append(next, current[i])
+			}
+		}
+		current = next
+	}
+
+	return current[0]
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
