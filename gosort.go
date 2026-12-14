@@ -1,11 +1,13 @@
 // Amir Asakeev 251ADC002
 // Resources used: Go documentation for language features using and LSP quick fixes from VSCode IDE,
 // Google Gemini Hydragen (Medium) antigravity cli (no web URL uppload or share feature, just pasted responses directly into commentss)
+// sync official documentation https://pkg.go.dev/sync#WaitGroup
 
 package main
 
 import (
 	"math"
+	"sync"
 )
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
@@ -118,7 +120,28 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+
+	// used "https://pkg.go.dev/sync#WaitGroup"
+
+	// AI (Gemini): prompt "how to use wait group in go?"
+	// AI (Gemini): response "Mental Model: An Atomic Counter
+	// var waitGroup sync.WaitGroup — creates a zero-initialized, concurrency-safe counter (starts at 0).
+	// waitGroup.Add(1) — increments the counter by 1 in the parent goroutine before go func(...) launches.
+	// defer waitGroup.Done() — decrements the counter by 1 when that goroutine finishes (defer ensures it still runs even if sortFn panics).
+	// waitGroup.Wait() — blocks SortChunks until the counter hits 0.
+	// Two Exam-Relevant Pitfalls
+	// Never copy a WaitGroup by value: if you ever pass one into a helper function, pass a pointer (*sync.WaitGroup), never sync.WaitGroup by value.
+	// Keep Add/Done (Go 1.22 compatible): your go.mod targets Go 1.22, so Add(1) + defer Done() + Wait() is the right portable pattern, and passing (chunk) into func(c []int) makes the slice argument explicit."
+
+	var waitGroup sync.WaitGroup
+	for _, chunk := range chunks {
+		waitGroup.Add(1)
+		go func(c []int) {
+			defer waitGroup.Done()
+			sortFn(c)
+		}(chunk)
+	}
+	waitGroup.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
